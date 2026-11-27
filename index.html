@@ -1,201 +1,324 @@
-
-<div id="match-frame">
-  <div class="match-inner">
-
-    <div class="match-top">♞ &nbsp; ♛ &nbsp; ♞</div>
-
-    <div class="match-title">CLUB MATCHES</div>
-
-    <div class="match-line"></div>
-
-    <div class="match-decor">✦ ♟ ✦</div>
-
-    <div class="match-message">
-      I'm looking for someone to help
-      organize club matches.
-    </div>
-
-    <div class="match-box">
-      <div class="match-box-title"> &nbsp;&nbsp; </div>
-
-      <p>
-        If you can arrange at least
-        <span class="match-highlight">1 club match a week</span>,
-        message me.
-      </p>
-    </div>
-
-    <div class="match-admin">
-      <div class="admin-line">────── ✦ ──────</div>
-      <div class="admin-text">
-        I'll promote you<br>
-        <span>to admin :)</span>
-      </div>
-    </div>
-
-    <div class="match-bottom">
-      <span>♟</span>
-      <span>♙</span>
-      <span>♟</span>
-      <span>♙</span>
-      <span>♟</span>
-    </div>
-
-  </div>
-</div>
-
 <style>
-#match-frame, #match-frame * {
+* {
   box-sizing: border-box;
 }
 
-#match-frame {
-  width: 100%;
-  padding: 8px;
+html, body {
+  margin: 0;
+  padding: 0;
   background: #050505;
-  color: #fff;
-  font-family: Georgia, serif;
+  font-family: Arial, sans-serif;
+  color: #eee;
 }
 
-#match-frame .match-inner {
+#match-frame {
+  padding: 5px;
+  background: #050505;
+}
+
+.mf-card {
   position: relative;
   overflow: hidden;
+  padding: 22px 16px;
   text-align: center;
-  padding: 24px 15px;
-  border: 2px solid #fff;
-  outline: 1px solid #555;
-  outline-offset: -6px;
-  background:
-    radial-gradient(circle at center, #222 0%, #090909 75%);
+  background: linear-gradient(145deg, #0b0b0b, #171717, #080808);
+  border: 1px solid #555;
+  box-shadow: inset 0 0 18px #ffffff08;
+}
+
+/* STATIC SILVER BORDER */
+.mf-card::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #ffffff12;
+  pointer-events: none;
+}
+
+/* MOVING SILVER LIGHT - NO BAR */
+.mf-light {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* TOP */
+.mf-top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #aaa,
+    #fff,
+    #aaa,
+    transparent
+  );
+  background-size: 250% 100%;
+  animation: topLight 7s linear infinite;
+}
+
+/* RIGHT */
+.mf-right {
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #aaa,
+    #fff,
+    #aaa,
+    transparent
+  );
+  background-size: 100% 250%;
+  animation: rightLight 7s linear infinite;
+}
+
+/* BOTTOM */
+.mf-bottom {
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #aaa,
+    #fff,
+    #aaa,
+    transparent
+  );
+  background-size: 250% 100%;
+  animation: bottomLight 7s linear infinite;
+}
+
+/* LEFT */
+.mf-left {
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #aaa,
+    #fff,
+    #aaa,
+    transparent
+  );
+  background-size: 100% 250%;
+  animation: leftLight 7s linear infinite;
+}
+
+/* LIGHT MOVEMENT */
+@keyframes topLight {
+  0%, 20% {
+    opacity: 0;
+    background-position: 100% 0;
+  }
+  5%, 15% {
+    opacity: 0.9;
+  }
+  20%, 100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+}
+
+@keyframes rightLight {
+  0%, 20%, 25% {
+    opacity: 0;
+    background-position: 0 100%;
+  }
+  30%, 40% {
+    opacity: 0.9;
+  }
+  45%, 100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+}
+
+@keyframes bottomLight {
+  0%, 45%, 50% {
+    opacity: 0;
+    background-position: 100% 0;
+  }
+  55%, 65% {
+    opacity: 0.9;
+  }
+  70%, 100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+}
+
+@keyframes leftLight {
+  0%, 70%, 75% {
+    opacity: 0;
+    background-position: 0 100%;
+  }
+  80%, 90% {
+    opacity: 0.9;
+  }
+  95%, 100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
 }
 
 /* CORNER DETAILS */
-#match-frame .match-inner::before,
-#match-frame .match-inner::after {
-  content: "✦";
+.mf-corner {
   position: absolute;
-  font-size: 24px;
-  color: white;
-  top: 8px;
-}
-
-#match-frame .match-inner::before {
-  left: 12px;
-}
-
-#match-frame .match-inner::after {
-  right: 12px;
-}
-
-/* TOP CHESS DECOR */
-#match-frame .match-top {
-  font-size: 27px;
-  letter-spacing: 8px;
-  margin-bottom: 10px;
-  text-shadow: 0 0 8px white;
-}
-
-#match-frame .match-title {
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 4px;
-}
-
-#match-frame .match-line {
-  width: 75%;
-  height: 2px;
-  margin: 13px auto;
-  background: linear-gradient(
-    to right,
-    transparent,
-    white,
-    transparent
-  );
-}
-
-#match-frame .match-decor {
-  font-size: 16px;
-  letter-spacing: 6px;
-  margin: 10px 0 17px;
-  color: #ccc;
-}
-
-/* MESSAGE */
-#match-frame .match-message {
-  font-size: 17px;
-  line-height: 1.7;
-  padding: 0 5px;
-}
-
-/* MATCH REQUIREMENT BOX */
-#match-frame .match-box {
-  margin: 20px 0;
-  padding: 15px 10px;
-  border: 1px solid #aaa;
-  background: rgba(255,255,255,0.04);
-  box-shadow: inset 0 0 10px rgba(255,255,255,0.04);
-}
-
-#match-frame .match-box-title {
+  color: #777;
   font-size: 12px;
-  letter-spacing: 2px;
-  color: #ccc;
+  opacity: 0.8;
 }
 
-#match-frame .match-box p {
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 12px 0 3px;
+.mf-c1 { top: 9px; left: 10px; }
+.mf-c2 { top: 9px; right: 10px; }
+.mf-c3 { bottom: 9px; left: 10px; }
+.mf-c4 { bottom: 9px; right: 10px; }
+
+/* HEADER */
+.mf-knight {
+  font-size: 26px;
+  color: #aaa;
+  margin-bottom: 5px;
+  text-shadow: 0 0 12px #ffffff33;
 }
 
-#match-frame .match-highlight {
-  color: white;
-  font-weight: bold;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* ADMIN TEXT */
-#match-frame .match-admin {
-  margin-top: 18px;
-}
-
-#match-frame .admin-line {
-  color: #888;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-#match-frame .admin-text {
-  margin-top: 12px;
+.mf-title {
   font-size: 21px;
-  line-height: 1.5;
   font-weight: bold;
-  text-shadow: 0 0 8px rgba(255,255,255,0.25);
+  letter-spacing: 5px;
+  color: #e5e5e5;
+  text-shadow: 0 0 12px #ffffff22;
 }
 
-#match-frame .admin-text span {
-  letter-spacing: 3px;
-}
-
-/* BOTTOM CHESS STRIP */
-#match-frame .match-bottom {
-  display: flex;
-  justify-content: center;
-  margin-top: 22px;
-  border-top: 1px solid #555;
-  padding-top: 12px;
-  gap: 8px;
-  font-size: 19px;
-}
-
-#match-frame .match-bottom span:nth-child(even) {
+.mf-subtitle {
+  margin-top: 7px;
+  font-size: 9px;
+  letter-spacing: 4px;
   color: #777;
 }
 
-/* SUBTLE HOVER */
-#match-frame .match-inner:hover {
-  box-shadow: 0 0 12px rgba(255,255,255,0.2);
-  border-color: #ccc;
+/* DIVIDER */
+.mf-divider {
+  margin: 19px auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #888;
+}
+
+.mf-divider::before,
+.mf-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #555);
+}
+
+.mf-divider::after {
+  background: linear-gradient(90deg, #555, transparent);
+}
+
+/* MESSAGE */
+.mf-message {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #ddd;
+}
+
+.mf-highlight {
+  margin: 18px 0;
+  padding: 12px;
+  border: 1px solid #444;
+  background: linear-gradient(90deg, #ffffff05, #ffffff0b, #ffffff05);
+  box-shadow: 0 0 12px #ffffff05;
+  color: #eee;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.mf-promotion {
+  margin-top: 17px;
+  font-size: 15px;
+  color: #eee;
+  font-weight: bold;
+}
+
+.mf-smile {
+  color: #aaa;
+  font-size: 17px;
+}
+
+.mf-footer {
+  margin-top: 24px;
+  color: #666;
+  font-size: 15px;
+  letter-spacing: 6px;
+}
+
+.mf-bottom-text {
+  margin-top: 10px;
+  color: #666;
+  font-size: 9px;
+  letter-spacing: 3px;
 }
 </style>
+
+<div id="match-frame">
+  <div class="mf-card">
+
+    <!-- MOVING BORDER LIGHTS -->
+    <div class="mf-light mf-top"></div>
+    <div class="mf-light mf-right"></div>
+    <div class="mf-light mf-bottom"></div>
+    <div class="mf-light mf-left"></div>
+
+    <!-- CORNERS -->
+    <div class="mf-corner mf-c1">✦</div>
+    <div class="mf-corner mf-c2">✦</div>
+    <div class="mf-corner mf-c3">✦</div>
+    <div class="mf-corner mf-c4">✦</div>
+
+    <!-- HEADER -->
+    <div class="mf-knight">♞</div>
+    <div class="mf-title">CLUB MATCHES</div>
+    <div class="mf-subtitle">CHESS • COMPETITION • TEAMWORK</div>
+
+    <div class="mf-divider">♛</div>
+
+    <!-- ORIGINAL MESSAGE -->
+    <div class="mf-message">
+      I'm looking for someone to help<br>
+      organize club matches.
+      <br><br>
+      If you can arrange at least
+    </div>
+
+    <div class="mf-highlight">
+      1 CLUB MATCH A WEEK
+    </div>
+
+    <div class="mf-message">
+      message me.
+    </div>
+
+    <div class="mf-promotion">
+      I'll promote you to admin
+      <span class="mf-smile">:)</span>
+    </div>
+
+    <div class="mf-footer">♟ &nbsp; ♞ &nbsp; ♟</div>
+    <div class="mf-bottom-text">MAKE YOUR MOVE</div>
+
+  </div>
+</div>
