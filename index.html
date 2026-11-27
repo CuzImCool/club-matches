@@ -7,35 +7,46 @@ html, body {
   margin: 0;
   padding: 0;
   background: #050505;
-  font-family: Arial, sans-serif;
-  color: #eee;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e5dfd2;
 }
 
 #match-frame {
   padding: 5px;
-  background: #050505;
+  background: #080706;
 }
 
 .mf-card {
   position: relative;
   overflow: hidden;
-  padding: 22px 16px;
+  padding: 30px 17px;
   text-align: center;
-  background: linear-gradient(145deg, #0b0b0b, #171717, #080808);
-  border: 1px solid #555;
-  box-shadow: inset 0 0 18px #ffffff08;
+  background:
+    radial-gradient(ellipse at center, #25221c 0%, #141310 55%, #090908 100%);
+  border: 1px solid #8b806b;
+  box-shadow:
+    inset 0 0 35px #000,
+    0 0 8px #b3a68a22;
 }
 
-/* STATIC SILVER BORDER */
+/* AGED INNER FRAME */
 .mf-card::before {
   content: "";
   position: absolute;
-  inset: 3px;
-  border: 1px solid #ffffff12;
+  inset: 7px;
+  border: 1px solid #9b907b55;
   pointer-events: none;
 }
 
-/* MOVING SILVER LIGHT - NO BAR */
+.mf-card::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #ffffff08;
+  pointer-events: none;
+}
+
+/* MOVING BORDER LIGHT */
 .mf-light {
   position: absolute;
   z-index: 5;
@@ -43,178 +54,129 @@ html, body {
   opacity: 0;
 }
 
-/* TOP */
+.mf-top,
+.mf-bottom {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #887a60,
+    #fff1d0,
+    #b2a386,
+    transparent
+  );
+  background-size: 250% 100%;
+}
+
 .mf-top {
   top: 0;
   left: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #aaa,
-    #fff,
-    #aaa,
-    transparent
-  );
-  background-size: 250% 100%;
-  animation: topLight 7s linear infinite;
+  animation: vintageTop 8s linear infinite;
 }
 
-/* RIGHT */
-.mf-right {
-  top: 0;
-  right: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    #aaa,
-    #fff,
-    #aaa,
-    transparent
-  );
-  background-size: 100% 250%;
-  animation: rightLight 7s linear infinite;
-}
-
-/* BOTTOM */
 .mf-bottom {
   bottom: 0;
   right: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #aaa,
-    #fff,
-    #aaa,
-    transparent
-  );
-  background-size: 250% 100%;
-  animation: bottomLight 7s linear infinite;
+  animation: vintageBottom 8s linear infinite;
 }
 
-/* LEFT */
+.mf-right,
 .mf-left {
-  top: 0;
-  left: 0;
   width: 1px;
   height: 100%;
   background: linear-gradient(
     to bottom,
     transparent,
-    #aaa,
-    #fff,
-    #aaa,
+    #887a60,
+    #fff1d0,
+    #b2a386,
     transparent
   );
   background-size: 100% 250%;
-  animation: leftLight 7s linear infinite;
+}
+
+.mf-right {
+  top: 0;
+  right: 0;
+  animation: vintageRight 8s linear infinite;
+}
+
+.mf-left {
+  top: 0;
+  left: 0;
+  animation: vintageLeft 8s linear infinite;
 }
 
 /* LIGHT MOVEMENT */
-@keyframes topLight {
-  0%, 20% {
-    opacity: 0;
-    background-position: 100% 0;
-  }
-  5%, 15% {
-    opacity: 0.9;
-  }
-  20%, 100% {
-    opacity: 0;
-    background-position: 0 0;
-  }
+@keyframes vintageTop {
+  0%, 20% { opacity: 0; background-position: 100% 0; }
+  5%, 15% { opacity: .85; }
+  20%, 100% { opacity: 0; background-position: 0 0; }
 }
 
-@keyframes rightLight {
-  0%, 20%, 25% {
-    opacity: 0;
-    background-position: 0 100%;
-  }
-  30%, 40% {
-    opacity: 0.9;
-  }
-  45%, 100% {
-    opacity: 0;
-    background-position: 0 0;
-  }
+@keyframes vintageRight {
+  0%, 20%, 25% { opacity: 0; background-position: 0 100%; }
+  30%, 40% { opacity: .85; }
+  45%, 100% { opacity: 0; background-position: 0 0; }
 }
 
-@keyframes bottomLight {
-  0%, 45%, 50% {
-    opacity: 0;
-    background-position: 100% 0;
-  }
-  55%, 65% {
-    opacity: 0.9;
-  }
-  70%, 100% {
-    opacity: 0;
-    background-position: 0 0;
-  }
+@keyframes vintageBottom {
+  0%, 45%, 50% { opacity: 0; background-position: 100% 0; }
+  55%, 65% { opacity: .85; }
+  70%, 100% { opacity: 0; background-position: 0 0; }
 }
 
-@keyframes leftLight {
-  0%, 70%, 75% {
-    opacity: 0;
-    background-position: 0 100%;
-  }
-  80%, 90% {
-    opacity: 0.9;
-  }
-  95%, 100% {
-    opacity: 0;
-    background-position: 0 0;
-  }
+@keyframes vintageLeft {
+  0%, 70%, 75% { opacity: 0; background-position: 0 100%; }
+  80%, 90% { opacity: .85; }
+  95%, 100% { opacity: 0; background-position: 0 0; }
 }
 
-/* CORNER DETAILS */
+/* ORNATE CORNERS */
 .mf-corner {
   position: absolute;
-  color: #777;
-  font-size: 12px;
-  opacity: 0.8;
+  color: #a99a7b;
+  font-size: 15px;
+  opacity: .75;
+  text-shadow: 0 0 8px #c4b28c33;
 }
 
-.mf-c1 { top: 9px; left: 10px; }
-.mf-c2 { top: 9px; right: 10px; }
-.mf-c3 { bottom: 9px; left: 10px; }
-.mf-c4 { bottom: 9px; right: 10px; }
+.mf-c1 { top: 13px; left: 14px; }
+.mf-c2 { top: 13px; right: 14px; }
+.mf-c3 { bottom: 13px; left: 14px; }
+.mf-c4 { bottom: 13px; right: 14px; }
 
 /* HEADER */
 .mf-knight {
-  font-size: 26px;
-  color: #aaa;
-  margin-bottom: 5px;
-  text-shadow: 0 0 12px #ffffff33;
+  font-size: 31px;
+  color: #c1b394;
+  margin-bottom: 8px;
+  text-shadow: 0 0 15px #b9a77b44;
 }
 
 .mf-title {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: bold;
   letter-spacing: 5px;
-  color: #e5e5e5;
-  text-shadow: 0 0 12px #ffffff22;
+  color: #e6dcc4;
+  text-shadow: 1px 1px 3px #000;
 }
 
 .mf-subtitle {
-  margin-top: 7px;
+  margin-top: 9px;
   font-size: 9px;
-  letter-spacing: 4px;
-  color: #777;
+  letter-spacing: 3px;
+  color: #92866e;
 }
 
 /* DIVIDER */
 .mf-divider {
-  margin: 19px auto;
+  margin: 23px auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #888;
+  gap: 12px;
+  color: #b2a17e;
 }
 
 .mf-divider::before,
@@ -222,81 +184,88 @@ html, body {
   content: "";
   height: 1px;
   flex: 1;
-  background: linear-gradient(90deg, transparent, #555);
+  background: linear-gradient(90deg, transparent, #786c54);
 }
 
 .mf-divider::after {
-  background: linear-gradient(90deg, #555, transparent);
+  background: linear-gradient(90deg, #786c54, transparent);
 }
 
 /* MESSAGE */
 .mf-message {
   font-size: 14px;
-  line-height: 1.9;
-  color: #ddd;
+  line-height: 2;
+  color: #d1c8b7;
 }
 
+/* FEATURE BOX */
 .mf-highlight {
-  margin: 18px 0;
-  padding: 12px;
-  border: 1px solid #444;
-  background: linear-gradient(90deg, #ffffff05, #ffffff0b, #ffffff05);
-  box-shadow: 0 0 12px #ffffff05;
-  color: #eee;
+  margin: 21px 0;
+  padding: 15px 8px;
+  border-top: 1px solid #8b7c5e;
+  border-bottom: 1px solid #8b7c5e;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a38d5b0c,
+    #a38d5b16,
+    #a38d5b0c,
+    transparent
+  );
+  color: #e4d4ad;
   font-size: 14px;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #c3a97822;
 }
 
+/* PROMOTION */
 .mf-promotion {
-  margin-top: 17px;
+  margin-top: 20px;
   font-size: 15px;
-  color: #eee;
-  font-weight: bold;
+  color: #e0d4bd;
+  font-style: italic;
 }
 
 .mf-smile {
-  color: #aaa;
+  color: #b4a27e;
   font-size: 17px;
 }
 
+/* FOOTER */
 .mf-footer {
-  margin-top: 24px;
-  color: #666;
-  font-size: 15px;
-  letter-spacing: 6px;
+  margin-top: 28px;
+  color: #a79777;
+  font-size: 17px;
+  letter-spacing: 5px;
 }
 
 .mf-bottom-text {
-  margin-top: 10px;
-  color: #666;
+  margin-top: 12px;
+  color: #83765f;
   font-size: 9px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 }
 </style>
 
 <div id="match-frame">
   <div class="mf-card">
 
-    <!-- MOVING BORDER LIGHTS -->
     <div class="mf-light mf-top"></div>
     <div class="mf-light mf-right"></div>
     <div class="mf-light mf-bottom"></div>
     <div class="mf-light mf-left"></div>
 
-    <!-- CORNERS -->
     <div class="mf-corner mf-c1">✦</div>
     <div class="mf-corner mf-c2">✦</div>
     <div class="mf-corner mf-c3">✦</div>
     <div class="mf-corner mf-c4">✦</div>
 
-    <!-- HEADER -->
     <div class="mf-knight">♞</div>
     <div class="mf-title">CLUB MATCHES</div>
     <div class="mf-subtitle">CHESS • COMPETITION • TEAMWORK</div>
 
     <div class="mf-divider">♛</div>
 
-    <!-- ORIGINAL MESSAGE -->
     <div class="mf-message">
       I'm looking for someone to help<br>
       organize club matches.
@@ -318,7 +287,7 @@ html, body {
     </div>
 
     <div class="mf-footer">♟ &nbsp; ♞ &nbsp; ♟</div>
-    <div class="mf-bottom-text">MAKE YOUR MOVE</div>
+    <div class="mf-bottom-text"></div>
 
   </div>
 </div>
