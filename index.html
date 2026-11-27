@@ -1,1 +1,201 @@
 
+<div id="match-frame">
+  <div class="match-inner">
+
+    <div class="match-top">♞ &nbsp; ♛ &nbsp; ♞</div>
+
+    <div class="match-title">CLUB MATCHES</div>
+
+    <div class="match-line"></div>
+
+    <div class="match-decor">✦ ♟ ✦</div>
+
+    <div class="match-message">
+      Hey! I'm looking for someone to help
+      organize club matches.
+    </div>
+
+    <div class="match-box">
+      <div class="match-box-title">♔ &nbsp; LOOKING FOR &nbsp; ♔</div>
+
+      <p>
+        If you can arrange at least
+        <span class="match-highlight">1 club match a week</span>,
+        message me!
+      </p>
+    </div>
+
+    <div class="match-admin">
+      <div class="admin-line">────── ✦ ──────</div>
+      <div class="admin-text">
+        I'll promote you<br>
+        <span>to admin!</span>
+      </div>
+    </div>
+
+    <div class="match-bottom">
+      <span>♟</span>
+      <span>♙</span>
+      <span>♟</span>
+      <span>♙</span>
+      <span>♟</span>
+    </div>
+
+  </div>
+</div>
+
+<style>
+#match-frame, #match-frame * {
+  box-sizing: border-box;
+}
+
+#match-frame {
+  width: 100%;
+  padding: 8px;
+  background: #050505;
+  color: #fff;
+  font-family: Georgia, serif;
+}
+
+#match-frame .match-inner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 24px 15px;
+  border: 2px solid #fff;
+  outline: 1px solid #555;
+  outline-offset: -6px;
+  background:
+    radial-gradient(circle at center, #222 0%, #090909 75%);
+}
+
+/* CORNER DETAILS */
+#match-frame .match-inner::before,
+#match-frame .match-inner::after {
+  content: "✦";
+  position: absolute;
+  font-size: 24px;
+  color: white;
+  top: 8px;
+}
+
+#match-frame .match-inner::before {
+  left: 12px;
+}
+
+#match-frame .match-inner::after {
+  right: 12px;
+}
+
+/* TOP CHESS DECOR */
+#match-frame .match-top {
+  font-size: 27px;
+  letter-spacing: 8px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px white;
+}
+
+#match-frame .match-title {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+#match-frame .match-line {
+  width: 75%;
+  height: 2px;
+  margin: 13px auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    white,
+    transparent
+  );
+}
+
+#match-frame .match-decor {
+  font-size: 16px;
+  letter-spacing: 6px;
+  margin: 10px 0 17px;
+  color: #ccc;
+}
+
+/* MESSAGE */
+#match-frame .match-message {
+  font-size: 17px;
+  line-height: 1.7;
+  padding: 0 5px;
+}
+
+/* MATCH REQUIREMENT BOX */
+#match-frame .match-box {
+  margin: 20px 0;
+  padding: 15px 10px;
+  border: 1px solid #aaa;
+  background: rgba(255,255,255,0.04);
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.04);
+}
+
+#match-frame .match-box-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ccc;
+}
+
+#match-frame .match-box p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 12px 0 3px;
+}
+
+#match-frame .match-highlight {
+  color: white;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ADMIN TEXT */
+#match-frame .match-admin {
+  margin-top: 18px;
+}
+
+#match-frame .admin-line {
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#match-frame .admin-text {
+  margin-top: 12px;
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(255,255,255,0.25);
+}
+
+#match-frame .admin-text span {
+  letter-spacing: 3px;
+}
+
+/* BOTTOM CHESS STRIP */
+#match-frame .match-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+  border-top: 1px solid #555;
+  padding-top: 12px;
+  gap: 8px;
+  font-size: 19px;
+}
+
+#match-frame .match-bottom span:nth-child(even) {
+  color: #777;
+}
+
+/* SUBTLE HOVER */
+#match-frame .match-inner:hover {
+  box-shadow: 0 0 12px rgba(255,255,255,0.2);
+  border-color: #ccc;
+}
+</style>
